@@ -39,7 +39,7 @@
 	* Request:
 		* `headers: { token: "validJWT" }`
 		* `urlParams: { email: "yazeed@test.com" }`
-	* Response: `{ success: true, message: "User successfully updated" }`
+	* Response: `{ success: true, message: "User successfully deleted" }`
 
 
 ##/api/transactions - all transactions: GET (_protected_)
@@ -65,7 +65,7 @@
 	* Response: `{ success: true, message: "Transaction has been created" }`
 
 ##/api/:email/transactions/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
-###Find a single transaction belonging to a user using its unique identifier
+###Find a single transaction belonging to a user with its unique identifier
 
 * GET- **Retrieve a single transaction**
 	* Request:
@@ -76,9 +76,50 @@
 	* Request:
 		* `body: { token: "validJWT", transaction: { name: "part-time job", merchantName: "McDonald's", amount: "450", frequency: "weekly" } }`
 		* `urlParams: { email: "yazeed@test.com" }`
-	* Response: `{ success: true, message: "User successfully updated", datePassModified: "1457907282196" }`
+	* Response: `{ success: true, message: "Transaction successfully updated" }`
 * Delete- **Delete a transaction**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, message: "Transaction successfully deleted" }`
+
+##/api/budgets - all budgets: GET (_protected_)
+###Create new budgets, and retrieve all existing ones.
+
+* GET- **Retrieve all budgets in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, budgets: [all budgets] }`
+
+##/api/:email/budgets - user's budgets: GET, POST (_all protected_)
+###Create a new budget for a user, or retrieve all of their existing ones.
+
+* GET- **Retrieve all of a user's budgets in an array**
 	* Request:
 		* `headers: { token: "validJWT" }`
 		* `urlParams: { email: "yazeed@test.com" }`
-	* Response: `{ success: true, message: "User successfully updated" }`
+	* Response: `{ success: true, budgets: [all budgets] }`
+* POST- **Create a new budgets under this user's account**
+	* Request:
+		* `urlParams: { email: "yazeed@test.com" }`
+		* `body: { token: "validJWT", budget: { name: "groceries", description: "monthly budget for groceries", startDate: "1457907282196", endDate: "1457909282196", targetAmount: "350", currentAmount: "0", downPayment: "0" }}`
+	* Response: `{ success: true, message: "Budget has been created" }`
+
+##/api/:email/budgets/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
+###Find a single budget belonging to a user with its unique identifier
+
+* GET- **Retrieve a single budget**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, budget: { budget } }`
+* PUT- **Edit a budget**
+	* Request:
+		* `body: { token: "validJWT", budget: { name: "travel", description: "monthly travel expenses", targetAmount: "300" } }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "Budget successfully updated" }`
+* Delete- **Delete a budget**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, message: "Budget successfully deleted" }`
