@@ -1,54 +1,84 @@
 #Rest API Functionality Specs
-###This document describes the functional specifications for our our Python Rest API
+###This document describes the functional specifications for our Python Rest API.
 
-##/api/users - all users
+####Our method of authentication is JSON Web Tokens (JWT). This is a token that must be passed in to the request headers in order to access any protected API route. All routes will be labeled either _public_ or _protected_
 
-###This route handles management for _all_ users. You can get all users, and create a new user.
+##/api/auth - Authenticate: POST (_public_)
+###Upon validation, returns a JWT that allows access our API's protected routes.
 
-* Get- Returns all users
+* POST- **Get a JWT**
+	* Request: `body: { email: "yazeed@test.com", password: "yazeed" }`
+	* Response: `{ success: true, token: token }`
+
+##/api/users - all users: POST (_public_), GET (_protected_)
+###Create new users, and retrieve all existing ones.
+
+* POST- **Create a new user**
 	* Request: 
-	* Response: `[allUsers: allUsers]`
-* Post- Create a new user
-	* Request: ` {firstName, lastName, email, password }`
-	* Response: `{ success, message }`
+		* `body: { email: "yazeed@test.com", password: "yazeed", firstName: "Yazeed", lastName: "Bzadough" }`
+	* Response: `{ success: true, message: "User has been created", dateJoined: "3/13/2016" }`
+* GET- **Retrieve all users in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, users: [allUsers] }`
 
-***
+##/api/users/:email - single user: GET, PUT, DELETE (_all protected_)	
+###Find a user by email, and retrieve, edit, or delete them.
 
-##/api/users/:id - single user
-###This route handles the management of a _single_ user. You can get, update, or delete a single user.
+* GET- **Retrieve a user by email**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: yazeed@test.com }`
+	* Response: `{ success: true, user: user }`
+* PUT- **Edit a user's information**
+	* Request:
+		* `body: { token: "validJWT", password: "newPassword" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "User successfully updated", datePassModified: "1457907282196" }`
+* Delete- **Delete a user**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "User successfully updated" }`
 
-* Get- Returns a single user
-	* Request: `{ userId }`	
-	* Response: `{ success, user: user }`
-* Put- Edit a user
-	* Request: `{ userId, password }`
-	* Response: `{ success, message }` 
-* Delete- Delete a user
-	* Request: `{ userId }`
-	* Response: `{ success, message }`
 
-***
+##/api/transactions - all transactions: GET (_protected_)
+###Create new transactions, and retrieve all existing ones.
 
-##/api/transactions - all transactions
-###This route handles management for _all_ transactions. You can get all transactions, and create a new transaction.
+* GET- **Retrieve all transactions in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, transactions: [allTransactions] }`
 
-* Get- Returns all transaction
-	* Request: 
-	* Response: `[allTransactions: allTransactions]`
-* Post- Create a new transaction
-	* Request: ` { transactionInfo }`
-	* Response: `{ success, message }`
+##/api/:email/transactions - user's transactions: GET, POST (_all protected_)
+###Create a new transaction for a user, or retrieve all of their existing ones.
 
-***
+* GET- **Retrieve all of a user's transactions in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, transactions: [allTransactions] }`
+* POST- **Create a new transaction under this user's account**
+	* Request:
+		* `urlParams: { email: "yazeed@test.com" }`
+		* `body: { token: "validJWT", transaction: { name: "full-time job", type: "credit", amount: "1000", date: "1457907282196", merchantName: "Beacon One", description: "Bi-weekly salary from work", frequency: "biweekly" }}`
+	* Response: `{ success: true, message: "Transaction has been created" }`
 
-##/api/transactions/userId
-###This route handles the transactions of a _single_ user. You can get all transactions, or create a new one under this user's name
+##/api/:email/transactions/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
+###Find a single transaction belonging to a user using its unique identifier
 
-* Get- Returns all of that user's transactions
-	* Request: `{ userId }`	
-	* Response: `[allTransactions: allTransactions]`
-* Post- Create a new transaction for this user
-	* Request: `{ userId, transactionInfo }`
-	* Response: `{ success, message }`
-
-***
+* GET- **Retrieve a single transaction**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, transaction: { transaction } }`
+* PUT- **Edit a transaction**
+	* Request:
+		* `body: { token: "validJWT", transaction: { name: "part-time job", merchantName: "McDonald's", amount: "450", frequency: "weekly" } }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "User successfully updated", datePassModified: "1457907282196" }`
+* Delete- **Delete a transaction**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "User successfully updated" }`
