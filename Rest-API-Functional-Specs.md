@@ -1,17 +1,17 @@
-#Rest API Functionality Specs
-###This document describes the functional specifications for our Python Rest API.
+##Rest API Functionality Specs
+####This document describes the functional specifications for our Python Rest API.
 
-####Our method of authentication is JSON Web Tokens (JWT). This is a token that must be passed in to the request headers in order to access any protected API route. All routes will be labeled either _public_ or _protected_
+#####Our method of authentication is JSON Web Tokens (JWT). This is a token that must be passed in to the request headers in order to access any protected API route. All routes will be labeled either _public_ or _protected_
 
-##/api/auth - Authenticate: POST (_public_)
-###Upon validation, returns a JWT that allows access our API's protected routes.
+###/api/auth - Authenticate: POST (_public_)
+####Upon validation, returns a JWT that allows access our API's protected routes.
 
 * POST- **Get a JWT**
 	* Request: `body: { email: "yazeed@test.com", password: "yazeed" }`
 	* Response: `{ success: true, token: token }`
 
-##/api/users - all users: POST (_public_), GET (_protected_)
-###Create new users, and retrieve all existing ones.
+###/api/users - all users: POST (_public_), GET (_protected_)
+####Create new users, and retrieve all existing ones.
 
 * POST- **Create a new user**
 	* Request: 
@@ -22,8 +22,8 @@
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, users: [allUsers] }`
 
-##/api/users/:email - single user: GET, PUT, DELETE (_all protected_)	
-###Find a user by email, and retrieve, edit, or delete them.
+###/api/users/:email - single user: GET, PUT, DELETE (_all protected_)	
+####Find a user by email, and retrieve, edit, or delete them.
 
 * GET- **Retrieve a user by email**
 	* Request:
@@ -42,16 +42,16 @@
 	* Response: `{ success: true, message: "User successfully deleted" }`
 
 
-##/api/transactions - all transactions: GET (_protected_)
-###Create new transactions, and retrieve all existing ones.
+###/api/transactions - all transactions: GET (_protected_)
+####Create new transactions, and retrieve all existing ones.
 
 * GET- **Retrieve all transactions in an array**
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, transactions: [allTransactions] }`
 
-##/api/:email/transactions - user's transactions: GET, POST (_all protected_)
-###Create a new transaction for a user, or retrieve all of their existing ones.
+###/api/:email/transactions - user's transactions: GET, POST (_all protected_)
+####Create a new transaction for a user, or retrieve all of their existing ones.
 
 * GET- **Retrieve all of a user's transactions in an array**
 	* Request:
@@ -64,8 +64,8 @@
 		* `body: { token: "validJWT", transaction: { name: "full-time job", type: "credit", amount: "1000", date: "1457907282196", merchantName: "Beacon One", description: "Bi-weekly salary from work", frequency: "biweekly" }}`
 	* Response: `{ success: true, message: "Transaction has been created" }`
 
-##/api/:email/transactions/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
-###Find a single transaction belonging to a user with its unique identifier
+###/api/:email/transactions/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
+####Find a single transaction belonging to a user with its unique identifier
 
 * GET- **Retrieve a single transaction**
 	* Request:
@@ -83,16 +83,16 @@
 		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
 	* Response: `{ success: true, message: "Transaction successfully deleted" }`
 
-##/api/budgets - all budgets: GET (_protected_)
-###Create new budgets, and retrieve all existing ones.
+###/api/budgets - all budgets: GET (_protected_)
+####Create new budgets, and retrieve all existing ones.
 
 * GET- **Retrieve all budgets in an array**
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, budgets: [all budgets] }`
 
-##/api/:email/budgets - user's budgets: GET, POST (_all protected_)
-###Create a new budget for a user, or retrieve all of their existing ones.
+###/api/:email/budgets - user's budgets: GET, POST (_all protected_)
+####Create a new budget for a user, or retrieve all of their existing ones.
 
 * GET- **Retrieve all of a user's budgets in an array**
 	* Request:
@@ -105,8 +105,8 @@
 		* `body: { token: "validJWT", budget: { name: "groceries", description: "monthly budget for groceries", startDate: "1457907282196", endDate: "1457909282196", targetAmount: "350", currentAmount: "0", downPayment: "0" }}`
 	* Response: `{ success: true, message: "Budget has been created" }`
 
-##/api/:email/budgets/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
-###Find a single budget belonging to a user with its unique identifier
+###/api/:email/budgets/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
+####Find a single budget belonging to a user with its unique identifier
 
 * GET- **Retrieve a single budget**
 	* Request:
