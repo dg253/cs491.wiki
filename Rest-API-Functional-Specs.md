@@ -187,3 +187,85 @@
 		* `headers: { token: "validJWT" }`,
 		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
 	* Response: `{ success: true, message: "Goal successfully deleted" }`
+
+-
+
+##Wishes
+###/api/wishes - all wishes: GET, POST (_protected_)
+####Create new wishes, and retrieve all existing ones.
+
+* GET- **Retrieve all wishes in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, wishes: [all wishes] }`
+
+###/api/:email/wishes - user's wishes: GET, POST (_all protected_)
+####Create a new wish for a user, or retrieve all of their existing ones.
+
+* GET- **Retrieve all of a user's wishes in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, wishes: [all wishes] }`
+* POST- **Create a new wish under this user's account**
+	* Request:
+		* `urlParams: { email: "yazeed@test.com" }`
+		* `body: { token: "validJWT", wish: { name: "3D TV", merchantName: "Samsung", purchaseLink: "http://www.amazon.com/Samsung-UN65JS8500-65-Inch-Ultra-Smart/dp/B00U9U9GII/ref=sr_1_1?ie=UTF8&qid=1458006225&sr=8-1&keywords=samsung+3d+tv" } }`
+	* Response: `{ success: true, message: "wish has been created" }`
+
+-
+
+###/api/:email/wishes/:uuid - single wish: GET, PUT, DELETE (_all protected_)
+####Find a single wish belonging to a user with its unique identifier
+
+* GET- **Retrieve a single wish**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, wish: { wish } }`
+* PUT- **Edit a wish**
+	* Request:
+		* `body: { token: "validJWT", wish: { name: "4D TV", merchantName: "Samsung" } }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "wish successfully updated" }`
+* Delete- **Delete a wish**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, message: "wish successfully deleted" }`
+
+-
+
+##Tags
+###/api/tags - all tags: GET, POST (_all protected_)
+####Create a new tag, or retrieve all tags in an array
+
+* GET- **Retrieve all tags**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response:
+		* `{ success: true, tags: [all tags] }`
+* POST- **Create one _or many_ tags**
+	* Request:
+		* Single tag as an object:
+			* `body: { token: "validJWT", tag: { name: "food" } }`
+		* Or many tags as an array
+			* `body: { token: "validJWT", tag: [{ name: "food" }, { name: "travel" }, { name: "cell phone" }] }`
+	* Response: `{ success: true, message: "Tags successfully created" }`
+
+###/api/tags/:name - find a tag by name: GET, PUT, DELETE (_all protected_)	
+####Find a tag by name, and retrieve, edit, or delete them.
+
+* GET- **Retrieve a tag by name**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, tag: tag }`
+* PUT- **Edit a tag**
+	* Request:
+		* `body: { token: "validJWT", password: "newPassword" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "tag successfully updated" }`
+* Delete- **Delete a tag**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, message: "tag successfully deleted" }`
