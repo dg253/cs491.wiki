@@ -286,3 +286,32 @@
 	* Request:
 		* `body: { token: "validJWT", email: "ted@sample.com" }`
 	* Response: `{ success: true, message: "Email sent" }`
+
+-
+
+##Friends
+###/api/:email/friends - see all friends a user has, or add a friend: GET, POST (_all protected_)
+
+* GET- **View a user's friends**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@sample.com" }`
+	* Response: `{ success: true, friends: [all friends] }`
+* POST- **Add a new friend**
+	* Request:
+		* `body: { token: "validJWT", email: "ted@sample.com" }`
+	* Response: `{ success: true, message: "Friend request sent" }`
+
+###/api/:email/friends/:friendEmail - view a pending request, or cancel it: GET, DELETE (_all protected_)
+
+* GET- **View an existing request**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@sample.com", friendEmail: "ted@sample.com" }`
+	* Response:
+		* If the user has accepted `body: { success: true, accepted: true }`
+		* If the user has not yet accepted `body: { success: true, accepted: false }`
+* DELETE- **Cancel a friend request**
+	* Request:
+		* `urlParams: { token: "validJWT", email: "yazeed@sample.com", friendEmail: "ted@sample.com" }`
+	* Response: `{ success: true, message: "Friend request cancelled" }`
