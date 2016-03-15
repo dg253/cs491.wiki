@@ -3,13 +3,17 @@
 
 #####Our method of authentication is JSON Web Tokens (JWT). This is a token that must be passed in to the request headers in order to access any protected API route. All routes will be labeled either _public_ or _protected_
 
+##Authentication
 ###/api/auth - Authenticate: POST (_public_)
+
 ####Upon validation, returns a JWT that allows access our API's protected routes.
 
 * POST- **Get a JWT**
 	* Request: `body: { email: "yazeed@test.com", password: "yazeed" }`
 	* Response: `{ success: true, token: token }`
 
+-
+##Users
 ###/api/users - all users: POST (_public_), GET (_protected_)
 ####Create new users, and retrieve all existing ones.
 
@@ -21,6 +25,8 @@
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, users: [allUsers] }`
+
+-
 
 ###/api/users/:email - single user: GET, PUT, DELETE (_all protected_)	
 ####Find a user by email, and retrieve, edit, or delete them.
@@ -41,7 +47,8 @@
 		* `urlParams: { email: "yazeed@test.com" }`
 	* Response: `{ success: true, message: "User successfully deleted" }`
 
-
+-
+##Transactions
 ###/api/transactions - all transactions: GET (_protected_)
 ####Create new transactions, and retrieve all existing ones.
 
@@ -49,6 +56,8 @@
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, transactions: [allTransactions] }`
+
+-
 
 ###/api/:email/transactions - user's transactions: GET, POST (_all protected_)
 ####Create a new transaction for a user, or retrieve all of their existing ones.
@@ -63,6 +72,8 @@
 		* `urlParams: { email: "yazeed@test.com" }`
 		* `body: { token: "validJWT", transaction: { name: "full-time job", type: "credit", amount: "1000", date: "1457907282196", merchantName: "Beacon One", description: "Bi-weekly salary from work", frequency: "biweekly" }}`
 	* Response: `{ success: true, message: "Transaction has been created" }`
+
+-
 
 ###/api/:email/transactions/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
 ####Find a single transaction belonging to a user with its unique identifier
@@ -83,6 +94,8 @@
 		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
 	* Response: `{ success: true, message: "Transaction successfully deleted" }`
 
+-
+##Budgets
 ###/api/budgets - all budgets: GET (_protected_)
 ####Create new budgets, and retrieve all existing ones.
 
@@ -90,6 +103,8 @@
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, budgets: [all budgets] }`
+
+-
 
 ###/api/:email/budgets - user's budgets: GET, POST (_all protected_)
 ####Create a new budget for a user, or retrieve all of their existing ones.
@@ -105,7 +120,9 @@
 		* `body: { token: "validJWT", budget: { name: "groceries", description: "monthly budget for groceries", startDate: "1457907282196", endDate: "1457909282196", targetAmount: "350", currentAmount: "0", downPayment: "0" }}`
 	* Response: `{ success: true, message: "Budget has been created" }`
 
-###/api/:email/budgets/:uuid - single transaction: GET, PUT, DELETE (_all protected_)
+-
+
+###/api/:email/budgets/:uuid - single budget: GET, PUT, DELETE (_all protected_)
 ####Find a single budget belonging to a user with its unique identifier
 
 * GET- **Retrieve a single budget**
@@ -123,3 +140,50 @@
 		* `headers: { token: "validJWT" }`,
 		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
 	* Response: `{ success: true, message: "Budget successfully deleted" }`
+
+-
+##Goals
+###/api/goals - all goals: GET (_protected_)
+####Create new goals, and retrieve all existing ones.
+
+* GET- **Retrieve all goals in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+	* Response: `{ success: true, goals: [all goals] }`
+
+-
+
+###/api/:email/goals - user's goals: GET, POST (_all protected_)
+####Create a new goals for a user, or retrieve all of their existing ones.
+
+* GET- **Retrieve all of a user's goals in an array**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, goals: [all goals] }`
+* POST- **Create a new goal under this user's account**
+	* Request:
+		* `urlParams: { email: "yazeed@test.com" }`
+		* `body: { token: "validJWT", goal: { name: "Xbox One", targetDate: "1458005130050", targetAmount: "300", currentAmount: "0", createdBy: "yazeed@test.com", duration: "long", purchaseLink: "http://www.amazon.com/Xbox-One-1TB-Elite-Console-Bundle/dp/B014PZTAME/ref=sr_1_4?s=videogames&ie=UTF8&qid=1458005211&sr=1-4&keywords=xbox+one", public: false }}`
+	* Response: `{ success: true, message: "Goal has been created" }`
+
+-
+
+###/api/:email/goals/:uuid - single goal: GET, PUT, DELETE (_all protected_)
+####Find a single goal belonging to a user with its unique identifier
+
+* GET- **Retrieve a single goal**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, goal: { goal } }`
+* PUT- **Edit a goal**
+	* Request:
+		* `body: { token: "validJWT", goal: { name: "ps4", description: "Xbox Ones are lame", targetAmount: "350" } }`
+		* `urlParams: { email: "yazeed@test.com" }`
+	* Response: `{ success: true, message: "Goal successfully updated" }`
+* Delete- **Delete a goal**
+	* Request:
+		* `headers: { token: "validJWT" }`,
+		* `urlParams: { email: "yazeed@test.com", uuid: "uniqueID" }`
+	* Response: `{ success: true, message: "Goal successfully deleted" }`
