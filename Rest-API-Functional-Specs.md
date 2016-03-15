@@ -315,3 +315,5 @@
 	* Request:
 		* `urlParams: { token: "validJWT", email: "yazeed@sample.com", friendEmail: "ted@sample.com" }`
 	* Response: `{ success: true, message: "Friend request cancelled" }`
+
+-
