@@ -269,3 +269,20 @@
 	* Request:
 		* `headers: { token: "validJWT" }`
 	* Response: `{ success: true, message: "tag successfully deleted" }`
+
+-
+
+##Emails
+###/api/invite/:email - invite a user to sign up, or view an existing invite: POST (_protected_)
+
+* GET- **View an existing invite**
+	* Request:
+		* `headers: { token: "validJWT" }`
+		* `urlParams: { email: "ted@sample.com" }`
+	* Response:
+		* If the user has accepted `body: { success: true, accepted: true }`
+		* If the user has not yet accepted `body: { success: true, accepted: false }`
+* POST- **Invite a user by email**
+	* Request:
+		* `body: { token: "validJWT", email: "ted@sample.com" }`
+	* Response: `{ success: true, message: "Email sent" }`
